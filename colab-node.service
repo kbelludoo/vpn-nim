@@ -1,0 +1,17 @@
+[Unit]
+Description=⚡ Colab 10G SOCKS5 & Speedtest Node (Nim Nativo Zero-GC)
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/vpn-nim
+ExecStart=/opt/vpn-nim/colab-node-linux-nim
+Restart=always
+RestartSec=3s
+LimitNOFILE=65535
+Environment="SOCKS_PORT=1080"
+Environment="HTTP_PORT=8080"
+
+[Install]
+WantedBy=multi-user.target

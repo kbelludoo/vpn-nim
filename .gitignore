@@ -1,0 +1,10 @@
+# Binaries
+colab-node-linux-nim
+vpn-switcher-linux-nim
+*.exe
+*.o
+*.a
+nimcache/
+
+# Configs
+*.conf
