@@ -8,3 +8,7 @@ nimcache/
 
 # Configs
 *.conf
+
+tmp/
+*.tmp
+
