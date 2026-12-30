@@ -1,4 +1,5 @@
 import std/[os, strutils, osproc, asyncdispatch, httpclient, times, json]
+import mini_ia
 
 const
   VpsIp = "129.153.157.17"
@@ -49,6 +50,18 @@ proc cmdPing() =
 
   let tGoogle = pingTcp("8.8.8.8", 53)
   echo "• Google DNS (8.8.8.8): ", (if tGoogle >= 0: $tGoogle & " ms" else: "Timeout")
+
+  # Mini IA especialista so sugere; nunca troca de rota sozinha.
+  var timeouts = 0
+  for t in [tVps, tDns, tGoogle]:
+    if t < 0: inc timeouts
+  let ajuste = carregarMiniIaVpn().ajustar(MedidasVpn(
+    latenciaVpsMs: tVps, latenciaColabMs: -1,
+    latenciaDnsMs: tDns, timeoutsRecentes: timeouts))
+  echo "🤖 Mini IA: perfil sugerido '", ajuste.perfilSugerido,
+       "' (sugestao, nao troca sozinha), timeout de ping ",
+       ajuste.timeoutPingMs, " ms, rechecagem em ",
+       ajuste.rechecagemSec, " s"
 
 proc cmdSwitch(profile: string) =
   echo "🔄 [VPN Switcher] Alternando para perfil: ", profile
