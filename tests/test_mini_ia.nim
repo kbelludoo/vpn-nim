@@ -51,3 +51,13 @@ suite "mini IA vpn":
     writeFile(log, conteudo & "linha corrompida pesos=zz\n")
     check carregarMiniIaVpn(log).pesos == ia.pesos
     removeFile(log)
+  test "loop ligado: ping sem timeout grava log bom":
+    let log = getTempDir() / "mini_ia_loop_vpn.log"
+    removeFile(log)
+    var ia = carregarMiniIaVpn(log)
+    let m = MedidasVpn(latenciaVpsMs: 40, latenciaDnsMs: 20, timeoutsRecentes: 0)
+    discard ia.ajustar(m)  # mesmo caminho do cmdPing
+    ia.aprender(m, saida = 2, funcionou = true)
+    check readFile(log).contains("resultado=bom")
+    check carregarMiniIaVpn(log).pesos == ia.pesos
+    removeFile(log)
