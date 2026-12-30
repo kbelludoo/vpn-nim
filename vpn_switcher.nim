@@ -55,9 +55,14 @@ proc cmdPing() =
   var timeouts = 0
   for t in [tVps, tDns, tGoogle]:
     if t < 0: inc timeouts
-  let ajuste = carregarMiniIaVpn().ajustar(MedidasVpn(
+  var iaVpn = carregarMiniIaVpn()
+  let medidas = MedidasVpn(
     latenciaVpsMs: tVps, latenciaColabMs: -1,
-    latenciaDnsMs: tDns, timeoutsRecentes: timeouts))
+    latenciaDnsMs: tDns, timeoutsRecentes: timeouts)
+  let ajuste = iaVpn.ajustar(medidas)
+  # Sinal real: ping sem timeout = bom. So aprende e sugere;
+  # nunca troca de rota sozinha.
+  iaVpn.aprender(medidas, saida = 2, funcionou = timeouts == 0)
   echo "🤖 Mini IA: perfil sugerido '", ajuste.perfilSugerido,
        "' (sugestao, nao troca sozinha), timeout de ping ",
        ajuste.timeoutPingMs, " ms, rechecagem em ",

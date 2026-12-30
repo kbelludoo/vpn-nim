@@ -44,6 +44,6 @@ sudo systemctl enable --now colab-node
 
 `mini_ia.nim` é uma mini IA que entende somente do vpn-nim: não conversa e **nunca troca de rota sozinha**. A partir das latências que o próprio `ping` mede, ela sugere o perfil (vps/colab/split/manter) e ajusta timeout de ping (limite 1.000–5.000 ms) e intervalo de rechecagem (limite 30–600 s). Quem troca continua sendo o dono, com o comando de sempre. Pesos ternários -1/0/+1 empacotados 5 por byte; sem dados, sugere manter.
 
-Log persistente: ao aprender, a mini IA anexa uma linha legível em `mini_ia.log` (`ts=<epoch> entradas=<csv normalizado> ajuste=<saída> resultado=bom|ruim pesos=<hex ternário>`), para IA ou programador ler depois; ao abrir, ela relê o log e retoma os pesos da última linha válida, sem perder o que coletou ao reiniciar. Para zerar o aprendizado, apague o `mini_ia.log` (ausente ou corrompido = pesos iniciais, sem erro). Ler o log não troca de rota; quem troca continua sendo o dono.
+Log persistente: ao aprender, a mini IA anexa uma linha legível em `mini_ia.log` (`ts=<epoch> entradas=<csv normalizado> ajuste=<saída> resultado=bom|ruim pesos=<hex ternário>`), para IA ou programador ler depois; ao abrir, ela relê o log e retoma os pesos da última linha válida, sem perder o que coletou ao reiniciar. Para zerar o aprendizado, apague o `mini_ia.log` (ausente ou corrompido = pesos iniciais, sem erro). Ler o log não troca de rota; quem troca continua sendo o dono. Aprendizado ligado no `ping`: cada medição registra no log se houve timeout ou não.
 
 
